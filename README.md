@@ -1,61 +1,132 @@
-SmartATS (Core Build)
+SmartATS – AI Resume Analyzer & ATS Optimizer
 
-A lightweight Applicant Tracking System (ATS) resume scoring API that evaluates resumes against job skills, section structure, and contact details.
+Project Overview
 
-Getting Started
+SmartATS is an AI-powered Resume Analyzer and ATS Optimizer that helps job seekers evaluate their resumes against specific job descriptions.
 
+It analyzes resumes, identifies matching and missing skills, estimates ATS compatibility scores, and suggests improvements to create professional, ATS-friendly resumes.
 
-Prerequisites
+Key Features
 
-• Python 3.8+
-• pip
+- Resume Upload (PDF and DOCX)
+- Job Description Analysis
+- Job Description URL Support
+- ATS Compatibility Score
+- Resume vs Job Description Comparison
+- Missing Skills Detection
+- Technical and Soft Skills Analysis
+- AI-Powered Resume Improvement
+- User-Controlled Skill Selection
+- Resume Preview and Editing
+- ATS-Friendly Resume Generation
+- PDF and DOCX Export
 
-Installation & Local Setup
+Technology Stack
 
-1. Install dependencies:bash
+Frontend
+
+- React.js
+- TypeScript
+- Tailwind CSS
+
+Backend
+
+- Python
+- FastAPI
+- REST APIs
+- JWT Authentication
+
+Database
+
+- PostgreSQL
+- SQLAlchemy
+- Alembic
+
+AI & NLP
+
+- Large Language Models (LLMs)
+- Natural Language Processing
+- Semantic Skill Matching
+
+Project Structure
+
+SmartATS/
+├── frontend/
+├── backend/
+├── database/
+├── README.md
+├── .gitignore
+└── .env.example
+
+Application Workflow
+
+1. Upload your resume.
+2. Enter a job description or URL.
+3. Analyze resume and job requirements.
+4. Generate an estimated ATS compatibility report.
+5. Identify matching and missing skills.
+6. Verify suggested skills.
+7. Select improvements manually.
+8. Preview the updated resume.
+9. Download the optimized resume.
+
+Important Feature
+
+SmartATS follows a user-controlled resume improvement approach.
+
+It never automatically adds skills, qualifications, certifications, or work experience without user verification and approval.
+
+Installation and Setup
+
+Frontend
+
+cd frontend
+npm install
+npm run dev
+
+Backend
+
+cd backend
+python -m venv venv
 pip install -r requirements.txt
-Use code with caution.
-2. Start the development server:bash
-uvicorn app:app --reload
-Use code with caution.
 
-	• Application URL: http://localhost:8000
-	• Interactive API Docs: http://localhost:8000/docs
-3. Run tests:bash
-pytest
-Use code with caution.
+Start the backend using:
 
-How Scoring Works
+uvicorn app.main:app --reload
 
-The system calculates an estimated compatibility score out of 100 points:
-• Job Skills (80 points): Weighted based on skill priority (High: 3, Medium: 2, Low: 1).
-• Sections & Contact Details (20 points): Checks for standard resume sections and valid contact information.
-Note: The engine only recognizes skills defined in engine.py. This score is an estimate and does not reflect an official employer ATS result.
+Adjust the backend command if your main application file has a different location.
 
-Known Limitations
+Environment Variables
 
-• Formatting: Exported files preserve text content only; original document layouts are not retained.
-• No OCR: Optical Character Recognition is not supported (scanned documents or image-based PDFs cannot be parsed).
+Create a ".env" file for local development and configure:
 
-Deployment (Render)
+- DATABASE_URL
+- JWT_SECRET
+- AI_API_KEY
+- FRONTEND_URL
 
-To deploy this application on Render, configure your service with the following commands:
-• Build Command:bash
-pip install -r requirements.txt
-Use code with caution.
-• Start Command:bash
-uvicorn app:app --host 0.0.0.0 --port $PORT
-Use code with caution.
-Security Warning: This core build does not include user authentication. Do not treat a public deployment as private account storage.
+Never upload your actual ".env" file or secret credentials to GitHub.
 
-Roadmap (Not Built Yet)
+Deployment
 
-The following features are planned for future releases:
-• [ ] React/TypeScript frontend UI
-• [ ] User accounts and JWT authentication
-• [ ] PostgreSQL database and scan history
-• [ ] LLM-powered resume rewriting
-• [ ] Job Description (JD) URL import
-• [ ] Grammar and spelling checks
-• [ ] Education, experience, and certification matching
-• [ ] Resume templates and analytics charts
+Planned cloud deployment:
+
+- Frontend: Vercel
+- Backend: Render
+- Database: PostgreSQL (Render or Supabase)
+
+Project Status
+
+Development in progress.
+
+Author
+
+Kasi
+
+Computer Science and Engineering Student
+
+GitHub: https://github.com/kasi-2006-bit
+
+License
+
+This project is developed for educational and learning purposes.
